@@ -1,243 +1,68 @@
-# 🎬 Cinemate - Movie Discovery App
+<p align="center"><img src="docs/readme-banner.svg" width="100%" alt="Cinemate: Discover movies, explore details, and save favourites." /></p>
 
-> A beautiful, feature-rich Flutter application for discovering, exploring, and managing your favorite movies with a premium user experience.
+<p align="center"><a href="#project-guide">Project guide</a> · <a href="https://github.com/abdullahwaseem-dev/cinemate/tree/main">Browse source</a> · <a href="https://github.com/abdullahwaseem-dev">Developer profile</a></p>
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.24.5-blue.svg)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.0+-blue.svg)](https://dart.dev)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+<a id="project-guide"></a>
 
-## ✨ Features
+# Cinemate — Flutter Movie Discovery App
 
-### 🚀 **Core Functionality**
-- **Movie Discovery**: Browse trending, popular, and top-rated movies
-- **Advanced Search**: Find movies by title, genre, or keywords
-- **Movie Details**: Comprehensive information with cast, crew, and ratings
-- **Video Playback**: In-app trailer viewing with YouTube integration
-- **Favorites System**: Save and manage your favorite movies
-- **Offline Support**: Cached movie data for seamless browsing
+A Flutter application for exploring movies with TMDB data. Browse trending, popular, and top-rated titles, inspect movie details and credits, and manage favourite selections.
 
-### 🎨 **User Experience**
-- **Smooth Onboarding**: 3-page animated introduction to app features
-- **Authentication System**: Complete login, signup, and password recovery
-- **Professional UI**: Material 3 design with custom gradients and animations
-- **Category Pages**: Dedicated screens for trending, popular, and top-rated movies
-- **Responsive Design**: Optimized for all screen sizes and orientations
-- **Dark Theme**: Eye-friendly design perfect for movie browsing
+## Features in the source
 
-### 🔥 **Premium Features**
-- **Animated Splash Screen**: Professional app launch experience
-- **Gradient Themes**: Beautiful purple-to-cyan color schemes
-- **Smooth Animations**: Fade, slide, and scale transitions throughout
-- **Loading States**: Elegant shimmer effects and progress indicators
-- **Error Handling**: User-friendly error messages and retry mechanisms
-- **Navigation Flow**: Intuitive app navigation with smooth transitions
+- Movie categories, search, details, credits, and video metadata.
+- Provider-based state for movies, details, favourites, and authentication UI.
+- Onboarding, login, signup, and password-recovery screens.
+- Movie cards, loading states, and a dark visual theme.
 
-## 🏗️ Architecture
+## Run locally
 
-```
-lib/
-├── main.dart                 # App entry point
-├── models/                   # Data models
-│   ├── movie.dart
-│   ├── cast.dart
-│   └── video.dart
-├── providers/                # State management
-│   ├── movie_provider.dart
-│   ├── auth_provider.dart
-│   ├── favorites_provider.dart
-│   └── movie_detail_provider.dart
-├── screens/                  # UI screens
-│   ├── splash_screen.dart
-│   ├── onboarding_screen.dart
-│   ├── main_screen.dart
-│   ├── home_screen.dart
-│   ├── movie_detail_screen.dart
-│   ├── auth/
-│   │   ├── login_screen.dart
-│   │   ├── signup_screen.dart
-│   │   └── forgot_password_screen.dart
-│   └── categories/
-│       ├── trending_movies_screen.dart
-│       ├── popular_movies_screen.dart
-│       └── top_rated_movies_screen.dart
-├── widgets/                  # Reusable components
-│   ├── movie_card.dart
-│   ├── featured_movie_card.dart
-│   ├── movie_list_horizontal.dart
-│   └── cast_card.dart
-└── services/                 # External services
-    └── tmdb_api_service.dart
+Use a Flutter SDK compatible with [pubspec.yaml](pubspec.yaml).
+
+```sh
+git clone https://github.com/abdullahwaseem-dev/cinemate.git
+cd cinemate
+flutter pub get
+flutter run
 ```
 
-## 🚀 Getting Started
+## Configuration and current scope
 
-### Prerequisites
-- **Flutter SDK**: 3.24.5 or higher
-- **Dart SDK**: 3.0 or higher
-- **Android Studio** / **VS Code** with Flutter extensions
-- **Git** for version control
+TMDB requests are implemented in [lib/services/tmdb_api_service.dart](lib/services/tmdb_api_service.dart). Review its authentication configuration before running against your own account; do not commit provider credentials. The repository needs credential-management cleanup before it is a suitable template for deployment.
 
-### Installation
+The inspected authentication provider uses local storage and explicitly describes backend authentication as future integration. Login screens should not be treated as production authentication. Full offline browsing is also a separate requirement from image caching.
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/cinemate.git
-   cd cinemate
-   ```
+## Source map
 
-2. **Install dependencies**
-   ```bash
-   flutter pub get
-   ```
+| Area | Purpose |
+| --- | --- |
+| [lib/services/](lib/services/) | TMDB API integration |
+| [lib/models/](lib/models/) | Movie, credit, detail, and video data |
+| [lib/providers/](lib/providers/) | Screen state and local account behaviour |
+| [lib/screens/](lib/screens/) | Browsing, categories, details, and account UI |
+| [lib/widgets/](lib/widgets/) | Reusable presentation components |
 
-3. **Set up TMDB API**
-   - Get your API key from [The Movie Database (TMDB)](https://www.themoviedb.org/settings/api)
-   - Create a file `lib/config/api_config.dart`:
-   ```dart
-   class ApiConfig {
-     static const String apiKey = 'YOUR_TMDB_API_KEY_HERE';
-     static const String baseUrl = 'https://api.themoviedb.org/3';
-     static const String imageBaseUrl = 'https://image.tmdb.org/t/p/w500';
-   }
-   ```
+## Verification
 
-4. **Run the app**
-   ```bash
-   flutter run
-   ```
-
-### Build for Production
-
-```bash
-# Android APK
-flutter build apk --release
-
-# Android App Bundle
-flutter build appbundle --release
-
-# iOS (macOS required)
-flutter build ios --release
+```sh
+flutter analyze
+flutter test
 ```
 
-## 🔧 Configuration
+Also test valid and failed API requests, empty search results, favourite persistence, and trailer behaviour on the intended device. These checks were not executed during the README update.
 
-### API Setup
-The app uses The Movie Database (TMDB) API for movie data:
-- **Base URL**: `https://api.themoviedb.org/3`
-- **Authentication**: Bearer token
-- **Rate Limiting**: Respected as per TMDB guidelines
+## Credits
 
-### Firebase Setup (Optional)
-For enhanced authentication features:
-1. Create a Firebase project
-2. Add your `google-services.json` (Android) and `GoogleService-Info.plist` (iOS)
-3. Enable Authentication in Firebase Console
-
-## 📦 Dependencies
-
-### Core Packages
-```yaml
-flutter: sdk: flutter
-provider: ^6.1.2              # State management
-http: ^1.2.2                  # API requests
-cached_network_image: ^3.4.1  # Image caching
-shared_preferences: ^2.3.2    # Local storage
-```
-
-### UI Packages
-```yaml
-carousel_slider: ^5.0.0       # Image carousels
-shimmer: ^3.0.0              # Loading animations
-flutter_rating_bar: ^4.0.1   # Star ratings
-smooth_page_indicator: ^1.2.1 # Page indicators
-font_awesome_flutter: ^10.7.0 # Icons
-```
-
-### Video & Animation
-```yaml
-youtube_player_flutter: ^9.1.1 # Video playback
-lottie: ^3.1.2                # Animations
-```
-
-## 🎯 Project Structure
-
-### State Management
-- **Provider Pattern**: Clean separation of business logic and UI
-- **Multiple Providers**: Specialized providers for different features
-- **Reactive UI**: Automatic updates when data changes
-
-### API Integration
-- **TMDB Service**: Centralized API communication
-- **Error Handling**: Robust error management with user feedback
-- **Caching Strategy**: Efficient data caching for offline support
-
-### Navigation
-- **Named Routes**: Clean navigation structure
-- **Deep Linking**: Support for direct screen access
-- **Smooth Transitions**: Custom page transitions
-
-## 🤝 Contributing
-
-We welcome contributions! Please follow these steps:
-
-1. **Fork the repository**
-2. **Create your feature branch**
-   ```bash
-   git checkout -b feature/amazing-feature
-   ```
-3. **Commit your changes**
-   ```bash
-   git commit -m 'Add some amazing feature'
-   ```
-4. **Push to the branch**
-   ```bash
-   git push origin feature/amazing-feature
-   ```
-5. **Open a Pull Request**
-
-### Code Style
-- Follow [Dart Style Guide](https://dart.dev/guides/language/effective-dart/style)
-- Use meaningful variable and function names
-- Add comments for complex logic
-- Ensure all tests pass before submitting
-
-## 📋 Todo
-
-- [ ] **Watchlist Feature**: Save movies to watch later
-- [ ] **User Profiles**: Personalized user accounts
-- [ ] **Movie Reviews**: User-generated reviews and ratings
-- [ ] **Social Features**: Share movies with friends
-- [ ] **Offline Mode**: Full offline movie browsing
-- [ ] **Push Notifications**: New releases and recommendations
-- [ ] **Advanced Filters**: Filter by genre, year, rating, etc.
-- [ ] **Internationalization**: Multi-language support
-
-## 🐛 Known Issues
-
-- **YouTube Player**: Occasional loading delays on slower connections
-- **Search Performance**: Minor delays with large result sets
-- **Cache Management**: Manual cache clearing not yet implemented
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **The Movie Database (TMDB)** for providing the comprehensive movie API
-- **Flutter Team** for the amazing framework
-- **Material Design** for the beautiful design system
-- **Open Source Community** for the excellent packages used
-
-## 📞 Contact
-
-**Developer**: Muhammad Abdullah Waseem 
-**Email**: muammad112266@gmail.com 
+Movie data is provided through [TMDB](https://www.themoviedb.org/). This project is not endorsed or certified by TMDB. Review the provider's attribution and usage requirements before distribution.
 
 
 ---
 
-<div align="center">
-  <p>Made with ❤️ and Flutter</p>
-  <p>⭐ Star this repo if you found it helpful!</p>
-</div>
+## Author and project links
+
+Built by [Muhammad Abdullah Waseem](https://github.com/abdullahwaseem-dev). [Portfolio](https://abdullah-waseem.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/abdullahwaseem-dev/) · [Project enquiries](mailto:maw112266@gmail.com)
+
+For a bug report, include the affected version, environment, reproduction steps, and expected behaviour in [Issues](https://github.com/abdullahwaseem-dev/cinemate/issues). If the project is useful to you, a star is appreciated.
+
+**Reuse:** review [LICENSE](LICENSE) and any third-party terms before copying or adapting the project.
+
